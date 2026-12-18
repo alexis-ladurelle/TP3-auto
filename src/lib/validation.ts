@@ -35,7 +35,8 @@ export function validateExcuse(input: ExcuseInput): ValidationResult {
     errors.texte = `Le texte doit faire entre ${TEXTE_MIN} et ${TEXTE_MAX} caractères.`;
   }
 
-  if (!isCategorie(input.categorie)) {
+  const categorie = isCategorie(input.categorie) ? input.categorie : null;
+  if (categorie === null) {
     errors.categorie = "La catégorie choisie n'existe pas.";
   }
 
@@ -44,15 +45,18 @@ export function validateExcuse(input: ExcuseInput): ValidationResult {
     errors.auteur = `Le pseudo ne doit pas dépasser ${AUTEUR_MAX} caractères.`;
   }
 
-  if (Object.keys(errors).length > 0 || !isCategorie(input.categorie)) {
+  if (Object.keys(errors).length > 0) {
     return { ok: false, errors };
+  }
+  if (categorie === null) {
+    return { ok: false, errors: { categorie: "La catégorie choisie n'existe pas." } };
   }
 
   return {
     ok: true,
     value: {
       texte,
-      categorie: input.categorie,
+      categorie,
       auteur: auteurBrut === "" ? null : auteurBrut,
     },
   };

@@ -22,5 +22,5 @@ export const CATEGORIE_LABELS: Record<Categorie, string> = {
 
 /** Indique si une valeur quelconque est une catégorie connue. */
 export function isCategorie(value: unknown): value is Categorie {
-  return typeof value === "string" && (CATEGORIES as readonly string[]).includes(value);
+  return typeof value === "string" && CATEGORIES.some((categorie) => categorie === value);
 }
