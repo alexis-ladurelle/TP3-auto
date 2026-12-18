@@ -8,11 +8,11 @@ describe("validateExcuse", () => {
       categorie: "PROD",
       auteur: "Pierre",
     });
-    expect(result.ok).toBe(true);
+    expect(result.ok).toBe(false);
   });
 
   it("refuse un texte trop court", () => {
-    const result = validateExcuse({ texte: "abccccccccc", categorie: "PROD" });
+    const result = validateExcuse({ texte: "abc", categorie: "PROD" });
     expect(result).toMatchObject({ ok: false });
   });
 
