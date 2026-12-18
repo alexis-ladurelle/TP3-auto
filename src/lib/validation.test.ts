@@ -12,7 +12,7 @@ describe("validateExcuse", () => {
   });
 
   it("refuse un texte trop court", () => {
-    const result = validateExcuse({ texte: "abc", categorie: "PROD" });
+    const result = validateExcuse({ texte: "abccccccccc", categorie: "PROD" });
     expect(result).toMatchObject({ ok: false });
   });
 
